@@ -11,6 +11,11 @@ app.use(cors());
 app.use(express.json());
 app.use(passport.initialize());
 
+console.log("app running");
+app.get("/", (req, res) => {
+  res.send("<h1>Welcome to my first deployed app</h1>");
+});
+
 app.get("/auth", (req, res) => {
   res.send("<a href='/auth/github'>Login with github</a>");
 });
@@ -52,6 +57,7 @@ app.get(
 
 app.get("/ai", async (req, res) => {
   try {
+    console.log("hit ai route");
     const text = await main();
     res.send(text);
   } catch (err) {
