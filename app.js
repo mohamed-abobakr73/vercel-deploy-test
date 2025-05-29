@@ -4,16 +4,15 @@ import serverless from "serverless-http";
 
 const app = express();
 
-app.use(cors());
-app.use(express.json());
-
 app.use((req, res, next) => {
   console.log(`Incoming request: ${req.method} ${req.url}`);
   next();
 });
 
 app.get("/", (req, res) => {
+  console.log("you have hit the root route");
   res.send("<h1>Welcome to my first deployed app</h1>");
+  res.end();
 });
 
 // app.get("/auth", (req, res) => {
