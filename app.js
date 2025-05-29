@@ -61,4 +61,4 @@ app.get("/ai", async (req, res) => {
 });
 
 // Export handler for Vercel serverless function
-export const handler = serverless(app);
+export default serverless(app);
