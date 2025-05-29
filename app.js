@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import "./auth.js";
 import passport from "passport";
 import main from "./deepseek.js";
+import serverless from "serverless-http";
 
 const app = express();
 
@@ -53,34 +54,4 @@ app.get("/ai", async (req, res) => {
   res.send(text);
 });
 
-import LinkedInApiClient from "linkedin-api-client";
-
-// Replace with your actual API credentials
-const config = {
-  clientId: "78juehecmx4gwk",
-  clientSecret: "WPL_AP1.u9S6oRWKgNoAZ33a.+LyNNg==",
-  redirectUri: "https://www.google.com",
-};
-
-const client = new LinkedInApiClient(config);
-
-// Example: Fetch posts using their URNs
-async function fetchPosts(postUrns) {
-  try {
-    const test = await client.finder;
-    const response = await client.posts.getPosts(postUrns, {
-      projection: ["id", "text", "author"],
-    });
-    console.log(response);
-  } catch (error) {
-    console.error("Error fetching posts:", error);
-  }
-}
-
-// Example usage
-const postUrns = ["urn:li:share:123456789", "urn:li:share:987654321"];
-fetchPosts(postUrns);
-
-app.listen(process.env.PORT, () => {
-  console.log("listening on port 5000");
-});
+export const handler = serverless(app);
