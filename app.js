@@ -49,6 +49,7 @@ app.get(
   }
 );
 
+// ai route
 app.get("/ai", async (req, res) => {
   const text = await main();
   res.send(text);
