@@ -1,5 +1,0 @@
-name = "express-app"
-compatibility_date = "2024-05-29"
-
-main = "app.js"
-type = "node"
