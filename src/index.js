@@ -4,7 +4,7 @@ import { configDotenv } from "dotenv";
 
 configDotenv();
 const PORT = process.env.PORT || 5000;
-export const app = express();
+const app = express();
 
 app.use(cors());
 app.use(express.json());
@@ -14,3 +14,5 @@ app.get("/", (req, res) => {
 });
 
 app.listen(5000, () => console.log(`Server running on port ${PORT}`));
+
+export default app;
