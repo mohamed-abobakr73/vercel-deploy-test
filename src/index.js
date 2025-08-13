@@ -13,6 +13,4 @@ app.get("/", (req, res) => {
   res.send("<h1>Welcome to my first deployed app");
 });
 
-app.listen(5000, () => console.log(`Server running on port ${PORT}`));
-
 export default app;
